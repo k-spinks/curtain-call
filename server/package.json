@@ -3,7 +3,7 @@
   "private": true,
   "description": "REST API for tracking musical and theater productions, performances, and user activity.",
   "author": "Kevin Spinks",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "dev": "tsx watch --env-file=./.env src/index.ts",
