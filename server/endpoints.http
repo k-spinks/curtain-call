@@ -18,3 +18,38 @@ GET https://app.ticketmaster.com/discovery/v2/events.json?keyword=Six&classifica
 
 ### Ticketmaster api Global
 GET https://app.ticketmaster.com/discovery/v2/events.json?keyword=mj&classificationName=Arts%20%26%20Theatre&countryCode=US&apikey={{apiKey}}
+
+### Musical ID
+https://app.ticketmaster.com/discovery/v2/classifications.json?keyword=Musical&apikey={{apiKey}}
+
+@baseUrl = http://localhost:3000
+
+### 1. Normal search (country defaults to US)
+GET {{baseUrl}}/shows/search?show=six
+
+### 2. Missing search term
+GET {{baseUrl}}/shows/search
+
+### 3. Search term of only spaces
+GET {{baseUrl}}/shows/search?show=%20%20%20
+
+### 4. Invalid country code
+GET {{baseUrl}}/shows/search?show=six&countryCode=USA
+
+### 5. Empty country code (should fall back to US)
+GET {{baseUrl}}/shows/search?show=six&countryCode=
+
+### 6. Lowercase country code, UK search
+GET {{baseUrl}}/shows/search?show=six&countryCode=gb
+
+### 7. City and state filter
+GET {{baseUrl}}/shows/search?show=hamilton&city=Baltimore&stateCode=MD
+
+### 8. Term with an ampersand (%26 is an encoded &)
+GET {{baseUrl}}/shows/search?show=rodgers%20%26%20hammerstein
+
+### 9. Search with no matches
+GET {{baseUrl}}/shows/search?show=zzzzqqqq
+
+### 10. Misspelled city
+GET {{baseUrl}}/shows/search?show=six&city=Miwaukee

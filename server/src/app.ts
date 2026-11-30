@@ -1,7 +1,8 @@
 // builds and exports the Hono app
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
-import { app as usersRoute } from './routes/users.js';
+import { app as usersRoute } from './routes/users.ts';
+import { app as showsRoute } from './routes/shows.ts';
 
 // Creates new instance of a server
 const app = new Hono();
@@ -23,5 +24,7 @@ app.get('/health', (c) => {
 });
 
 app.route('/users', usersRoute);
+
+app.route('/shows', showsRoute);
 
 export default app;
